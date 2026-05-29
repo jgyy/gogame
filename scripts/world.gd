@@ -1,25 +1,17 @@
 extends Node3D
-## Builds a hand-placed xianxia (cultivation fantasy) realm from primitive meshes.
-##
-## Everything here uses EXPLICIT, authored coordinates — this is a hand-placed
-## level, just expressed in code instead of clicked into the editor. Tweak the
-## numbers in _build_realm() to reshape the world.
+const JADE   := Color(0.37, 0.68, 0.49)
+const STONE  := Color(0.55, 0.55, 0.58)
+const ROOF   := Color(0.45, 0.10, 0.12)
+const WOOD   := Color(0.30, 0.18, 0.12)
+const GOLD   := Color(0.83, 0.69, 0.22)
+const SPIRIT := Color(0.45, 0.85, 1.0)
+const LANTERN := Color(1.0, 0.45, 0.25)
+const BLOSSOM := Color(1.0, 0.72, 0.82)
+const PLANK  := Color(0.42, 0.27, 0.16)
 
-# --- Xianxia palette ------------------------------------------------------
-const JADE   := Color(0.37, 0.68, 0.49)   # immortal jade
-const STONE  := Color(0.55, 0.55, 0.58)   # weathered rock
-const ROOF   := Color(0.45, 0.10, 0.12)   # cinnabar-lacquered tile
-const WOOD   := Color(0.30, 0.18, 0.12)   # dark timber
-const GOLD   := Color(0.83, 0.69, 0.22)   # gilded trim
-const SPIRIT := Color(0.45, 0.85, 1.0)    # qi / spirit energy (glows)
-const LANTERN := Color(1.0, 0.45, 0.25)   # lantern flame (glows)
-const BLOSSOM := Color(1.0, 0.72, 0.82)   # cherry-blossom pink
-const PLANK  := Color(0.42, 0.27, 0.16)   # bridge timber
-
-# --- Animated elements (populated during _build_realm, driven by _process) --
-var _finial: Node3D = null                 # spins slowly atop the pagoda
-var _bobbers: Array[Dictionary] = []       # islands that drift up and down
-var _flames: Array[Dictionary] = []        # lantern materials that flicker
+var _finial: Node3D = null
+var _bobbers: Array[Dictionary] = []
+var _flames: Array[Dictionary] = []
 var _time := 0.0
 
 
@@ -31,22 +23,14 @@ func _process(delta: float) -> void:
 	_time += delta
 	if _finial:
 		_finial.rotation.y = _time * 0.6
-	# Each bobber stores its rest position, a phase offset and an amplitude so
-	# the islands rise and fall out of sync — a calmer, more organic motion.
 	for b in _bobbers:
 		var node: Node3D = b.node
 		node.position.y = b.base_y + sin(_time * b.speed + b.phase) * b.amp
-	# Lantern flames flicker by nudging emission energy with layered sines —
-	# two frequencies per flame keeps the wobble from looking like a clean pulse.
 	for f in _flames:
 		var mat: StandardMaterial3D = f.mat
 		var flicker := sin(_time * 9.0 + f.phase) * 0.25 + sin(_time * 3.3 + f.phase) * 0.15
 		mat.emission_energy_multiplier = f.base + flicker
 
-
-# ---------------------------------------------------------------------------
-# Mesh helpers — each returns the spawned MeshInstance3D so callers can adjust.
-# ---------------------------------------------------------------------------
 
 func _material(color: Color, emission_energy: float = 0.0) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()

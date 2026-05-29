@@ -1,8 +1,4 @@
 extends Camera3D
-## A simple fly-through camera for exploring the xianxia realm.
-##
-## Hold RIGHT MOUSE BUTTON to look around; WASD to move, Q/E down/up,
-## SHIFT to move faster. ESC releases the mouse.
 
 @export var move_speed: float = 8.0
 @export var sprint_multiplier: float = 3.0
