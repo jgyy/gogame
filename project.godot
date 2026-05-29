@@ -1,0 +1,15 @@
+; Engine configuration file.
+; Godot 4.6 project — Xianxia 3D map (gogame)
+
+config_version=5
+
+[application]
+
+config/name="Gogame — Xianxia Realm"
+run/main_scene="res://scenes/world.tscn"
+config/features=PackedStringArray("4.6", "Forward Plus")
+config/icon="res://icon.svg"
+
+[rendering]
+
+; Forward+ renderer gives us glow/bloom for spirit lights and lanterns.

@@ -1,0 +1,47 @@
+[gd_scene load_steps=6 format=3 uid="uid://bxgg0w0rld0001"]
+
+[ext_resource type="Script" path="res://scripts/world.gd" id="1_world"]
+[ext_resource type="Script" path="res://scripts/free_look_camera.gd" id="2_cam"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_1"]
+sky_top_color = Color(0.39, 0.51, 0.62, 1)
+sky_horizon_color = Color(0.78, 0.74, 0.7, 1)
+ground_bottom_color = Color(0.32, 0.34, 0.38, 1)
+ground_horizon_color = Color(0.7, 0.68, 0.66, 1)
+sun_angle_max = 30.0
+
+[sub_resource type="Sky" id="Sky_2"]
+sky_material = SubResource("Sky_1")
+
+[sub_resource type="Environment" id="Env_1"]
+background_mode = 2
+sky = SubResource("Sky_2")
+ambient_light_source = 3
+ambient_light_color = Color(0.6, 0.65, 0.72, 1)
+ambient_light_energy = 0.4
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.9
+glow_bloom = 0.25
+fog_enabled = true
+fog_light_color = Color(0.78, 0.8, 0.85, 1)
+fog_density = 0.012
+fog_sky_affect = 0.4
+
+[node name="World" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.86, -0.35, 0.37, 0, 0.72, 0.69, -0.51, -0.59, 0.62, 0, 30, 0)
+light_color = Color(1, 0.95, 0.85, 1)
+light_energy = 1.1
+shadow_enabled = true
+
+[node name="Realm" type="Node3D" parent="."]
+script = ExtResource("1_world")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(0.86, 0, -0.51, 0, 1, 0, 0.51, 0, 0.86, 18, 10, 22)
+script = ExtResource("2_cam")
